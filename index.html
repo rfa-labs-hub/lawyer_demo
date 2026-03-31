@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Юридический кабинет — демо</title>
+    <meta
+      name="description"
+      content="Премиальный демо-блок сайта адвокатского кабинета."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=block"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container topbar">
+        <div class="brand">
+          <span class="brand-title">ЮРИДИЧЕСКИЙ КАБИНЕТ</span>
+        </div>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <nav class="menu" aria-label="Основная навигация">
+          <a href="#">Новости</a>
+          <a href="#">Услуги</a>
+          <a href="#">Контакты</a>
+          <a href="#">Обратная связь</a>
+        </nav>
+      </div>
+    </header>
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <aside class="mobile-drawer" id="mobile-drawer" aria-label="Мобильная навигация">
+      <button class="drawer-close" type="button" aria-label="Закрыть меню">&times;</button>
+      <nav class="mobile-menu">
+        <a href="#">Новости</a>
+        <a href="#">Услуги</a>
+        <a href="#">Контакты</a>
+        <a href="#">Обратная связь</a>
+      </nav>
+    </aside>
+    <aside class="palette-switcher" aria-label="Переключатель палитры">
+      <p class="palette-title">Палитра демо</p>
+      <div class="palette-actions">
+        <button class="palette-btn is-active" type="button" data-theme="warm-light">1</button>
+        <button class="palette-btn" type="button" data-theme="prestige-navy">2</button>
+        <button class="palette-btn" type="button" data-theme="minimal-slate">3</button>
+        <button class="palette-btn" type="button" data-theme="heritage-olive">4</button>
+        <button class="palette-btn" type="button" data-theme="mono-strict">5</button>
+        <button class="palette-btn" type="button" data-theme="graphite-dark">6</button>
+        <button class="palette-btn" type="button" data-theme="burgundy-dark">7</button>
+      </div>
+    </aside>
+
+    <main>
+      <section class="hero" id="top">
+        <div class="hero-overlay"></div>
+        <div class="hero-noise"></div>
+        <div class="container hero-content">
+          <h1 class="fade-in delay-2">
+            Защита интересов в сложных спорах и стратегических переговорах
+          </h1>
+          <p class="hero-text fade-in delay-3">
+            Точная правовая стратегия, внимательная подготовка и персональное
+            сопровождение на каждом этапе.
+          </p>
+          <div class="hero-actions fade-in delay-4">
+            <a href="#" class="btn btn-primary">Запросить консультацию</a>
+            <a href="#" class="btn btn-ghost">Смотреть направления</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="showcase" id="services">
+        <div class="container showcase-grid">
+          <article class="panel panel-dark scroll-reveal">
+            <span class="panel-index">01</span>
+            <h2>Судебная защита</h2>
+            <p>
+              Представительство в судах общей юрисдикции и арбитраже,
+              подготовка процессуальной позиции и доказательственной базы.
+            </p>
+          </article>
+
+          <article class="panel panel-light scroll-reveal" id="approach">
+            <span class="panel-index">02</span>
+            <h2>Стратегический подход</h2>
+            <p>
+              Работа на опережение рисков: досудебные переговоры, правовой
+              аудит ситуации и выверенная тактика защиты интересов.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <script>
+      const menuToggle = document.querySelector(".menu-toggle");
+      const mobileDrawer = document.querySelector("#mobile-drawer");
+      const drawerOverlay = document.querySelector("#drawer-overlay");
+      const drawerClose = document.querySelector(".drawer-close");
+      const paletteButtons = document.querySelectorAll(".palette-btn");
+      const themeStorageKey = "layer-demo-theme";
+      const availableThemes = new Set(
+        Array.from(paletteButtons).map((button) => button.dataset.theme)
+      );
+
+      if (menuToggle && mobileDrawer && drawerOverlay && drawerClose) {
+        const closeDrawer = () => {
+          mobileDrawer.classList.remove("is-open");
+          drawerOverlay.classList.remove("is-open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        };
+
+        menuToggle.addEventListener("click", () => {
+          const isOpen = mobileDrawer.classList.toggle("is-open");
+          drawerOverlay.classList.toggle("is-open", isOpen);
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        drawerOverlay.addEventListener("click", closeDrawer);
+        drawerClose.addEventListener("click", closeDrawer);
+        document.addEventListener("click", (event) => {
+          const isOpen = mobileDrawer.classList.contains("is-open");
+          if (!isOpen) return;
+
+          const target = event.target;
+          const clickedInsideDrawer = mobileDrawer.contains(target);
+          const clickedToggle = menuToggle.contains(target);
+
+          if (!clickedInsideDrawer && !clickedToggle) {
+            closeDrawer();
+          }
+        });
+      }
+
+      const revealCards = document.querySelectorAll(".scroll-reveal");
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.2, rootMargin: "0px 0px -8% 0px" }
+      );
+
+      revealCards.forEach((card) => revealObserver.observe(card));
+
+      const setTheme = (themeName) => {
+        document.body.setAttribute("data-theme", themeName);
+        localStorage.setItem(themeStorageKey, themeName);
+        paletteButtons.forEach((btn) => {
+          btn.classList.toggle("is-active", btn.dataset.theme === themeName);
+        });
+      };
+
+      const savedTheme = localStorage.getItem(themeStorageKey);
+      if (savedTheme && availableThemes.has(savedTheme)) {
+        setTheme(savedTheme);
+      }
+
+      paletteButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const themeName = button.dataset.theme;
+          if (!themeName) return;
+          setTheme(themeName);
+        });
+      });
+    </script>
+  </body>
+</html>
